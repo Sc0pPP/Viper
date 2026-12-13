@@ -22,7 +22,24 @@ internal sealed partial class MainViewModel(MarketplaceClient client) : Observab
     private const int OrdersPage = 5;
     private const int AdminPage = 6;
 
-    [ObservableProperty] private int _page;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowCatalog))]
+    [NotifyPropertyChangedFor(nameof(ShowAuth))]
+    [NotifyPropertyChangedFor(nameof(ShowCart))]
+    [NotifyPropertyChangedFor(nameof(ShowFavorites))]
+    [NotifyPropertyChangedFor(nameof(ShowCheckout))]
+    [NotifyPropertyChangedFor(nameof(ShowOrders))]
+    [NotifyPropertyChangedFor(nameof(ShowAdmin))]
+    private int _page;
+
+    public bool ShowCatalog => Page == CatalogPage;
+    public bool ShowAuth => Page == AuthPage;
+    public bool ShowCart => Page == CartPage;
+    public bool ShowFavorites => Page == FavoritesPage;
+    public bool ShowCheckout => Page == CheckoutPage;
+    public bool ShowOrders => Page == OrdersPage;
+    public bool ShowAdmin => Page == AdminPage;
+
     [ObservableProperty] private bool _isBusy;
     [ObservableProperty] private string _message = "";
     [ObservableProperty] private Account? _account;

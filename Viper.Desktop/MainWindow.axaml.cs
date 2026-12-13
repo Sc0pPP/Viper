@@ -1,4 +1,5 @@
-using System.Windows;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
 using Viper.Desktop.ViewModels;
 
 namespace Viper.Desktop;
@@ -10,7 +11,7 @@ public partial class MainWindow : Window
     private async void SubmitCredentials(object sender, RoutedEventArgs e)
     {
         if (DataContext is MainViewModel model &&
-            await model.AuthenticateAsync(PasswordInput.Password, RepeatPasswordInput.Password))
+            await model.AuthenticateAsync(PasswordInput.Text ?? "", RepeatPasswordInput.Text ?? ""))
         {
             PasswordInput.Clear();
             RepeatPasswordInput.Clear();
